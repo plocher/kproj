@@ -1,6 +1,17 @@
 # CHANGELOG
 
 
+## Unreleased
+
+### Bug Fixes
+
+* fix(pcb): honor board plot layer settings on 3D renders
+
+`PcbExporter.export_render` now passes `--preset follow_plot_settings`
+to `kicad-cli pcb render`, so top/bottom PNGs match the project's plot
+layer selection instead of KiCad's default render visibility.
+
+
 ## v0.13.4 (2026-08-08)
 
 ### Bug Fixes

@@ -301,8 +301,8 @@ Files emitted into `<site_repo>/versions/<Project>/<board_rev>/`. Filename token
 
 | Asset | Producer | Subprocess command (or library call) |
 |---|---|---|
-| `<P>-<R>.top.png` | `PcbExporter.export_render(side=top)` | `kicad-cli pcb render --side top --output <P>-<R>.top.png <pcb>` |
-| `<P>-<R>.bottom.png` | `PcbExporter.export_render(side=bottom)` | `kicad-cli pcb render --side bottom --output <P>-<R>.bottom.png <pcb>` |
+| `<P>-<R>.top.png` | `PcbExporter.export_render(side=top)` | `kicad-cli pcb render --side top --preset follow_plot_settings --output <P>-<R>.top.png <pcb>` |
+| `<P>-<R>.bottom.png` | `PcbExporter.export_render(side=bottom)` | `kicad-cli pcb render --side bottom --preset follow_plot_settings --output <P>-<R>.bottom.png <pcb>` |
 | `<P>-<R>.step` | `PcbExporter.export_step()` | `kicad-cli pcb export step --output <P>-<R>.step <pcb>` |
 | `<P>-<R>.sch.svg` | `SchematicExporter.export_svg(root_only=True)` | `kicad-cli sch export svg --output <P>-<R>.sch.svg <root.kicad_sch>` |
 | `<P>-<R>.sch.pdf` | `SchematicExporter.export_pdf(all_sheets=True)` | `kicad-cli sch export pdf --output <P>-<R>.sch.pdf <root.kicad_sch>` |
@@ -939,7 +939,7 @@ Test files:
 - `tests/contract/test_kicad_cli_erc.py` — same shape for `kicad-cli sch erc --format json`.
 - `tests/contract/test_kicad_cli_sch_export_svg.py` — `--output <tempdir>` is OUTPUT_DIR; produces `*.svg` per sheet; `--pages` selector exists and selects single sheet.
 - `tests/contract/test_kicad_cli_sch_export_pdf.py` — verifies whether `--output` is a file or directory for the local kicad-cli build; locks the SchematicExporter implementation choice.
-- `tests/contract/test_kicad_cli_pcb_render.py` — `--side top|bottom --output <file>.png` produces a PNG.
+- `tests/contract/test_kicad_cli_pcb_render.py` — `--side top|bottom --preset follow_plot_settings --output <file>.png` produces a PNG.
 - `tests/contract/test_kicad_cli_pcb_step.py` — `pcb export step --output <file>.step` produces a STEP file.
 - `tests/contract/test_ibom.py` — the discovered `generate_interactive_bom.py` accepts `--no-browser --no-compression --dest-dir --name-format --extra-data-file --dnp-field --extra-fields --include-tracks` and produces a single HTML file named per `--name-format`.
 - `tests/contract/test_kicad_install_locator.py` — `common.kicad_install.{find_kicad_cli, find_ibom_script, find_plugins_dir, kicad_version}` return paths that exist and a sane version tuple.

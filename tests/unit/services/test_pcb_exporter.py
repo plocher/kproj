@@ -4,7 +4,7 @@ Validates the PcbExporter contract per ``docs/DESIGN.md`` § *PcbExporter*
 + ``docs/DESIGN.md`` § *Release asset set*:
 
 - ``export_render(side)`` invokes ``<kicad_cli> pcb render --side <side>
-  --output <file> <pcb>``.
+  --preset follow_plot_settings --output <file> <pcb>``.
 - ``export_step()`` invokes ``<kicad_cli> pcb export step --output <file>
   <pcb>``.
 - Writes are atomic (tempfile + os.replace) and journaled when a
@@ -69,7 +69,7 @@ def kicad_cli(tmp_path: Path) -> Path:
 def test_export_render_top_invokes_kicad_cli_pcb_render(
     kicad_cli: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """``export_render(side='top')`` invokes ``<cli> pcb render --side top --output ... <pcb>``."""
+    """``export_render(side='top')`` invokes ``<cli> pcb render --side top --preset follow_plot_settings --output ... <pcb>``."""
     fake_run, captured = _make_fake_run()
     monkeypatch.setattr(pcb_exporter_module, "subprocess_run", fake_run)
 
@@ -89,6 +89,7 @@ def test_export_render_top_invokes_kicad_cli_pcb_render(
     assert argv[0] == str(kicad_cli)
     assert argv[1:4] == ["pcb", "render", "--side"]
     assert argv[4] == "top"
+    assert argv[5:7] == ["--preset", "follow_plot_settings"]
     assert "--output" in argv
     assert argv[-1] == str(pcb)
     # The output file is in place after atomic os.replace.

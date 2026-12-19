@@ -4,7 +4,7 @@ Per ``docs/DESIGN.md`` § *PcbExporter* + § *Release asset set*, this
 service emits the two PCB-derived release artifacts:
 
 - ``<P>-<R>.{top,bottom}.png`` via ``<kicad_cli> pcb render --side
-  <side> --output <file> <pcb>``.
+  <side> --preset follow_plot_settings --output <file> <pcb>``.
 - ``<P>-<R>.step`` via ``<kicad_cli> pcb export step --output <file>
   <pcb>``.
 
@@ -126,7 +126,12 @@ class PcbExporter:
 
     # ----- helpers -----
     def _render_command_for(self, side: PcbSide) -> _CommandBuilder:
-        """Return a builder that emits the ``pcb render`` argv for *side*."""
+        """Return a builder that emits the ``pcb render`` argv for *side*.
+
+        Always includes ``--preset follow_plot_settings`` so the PNG
+        respects the board's plot layer selection rather than KiCad's
+        default render visibility.
+        """
 
         def _build(cli_output: Path, pcb_path: Path) -> list[str]:
             return [
@@ -135,6 +140,8 @@ class PcbExporter:
                 "render",
                 "--side",
                 side,
+                "--preset",
+                "follow_plot_settings",
                 "--output",
                 str(cli_output),
                 str(pcb_path),
