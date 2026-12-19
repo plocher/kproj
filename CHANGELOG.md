@@ -11,6 +11,11 @@
 to `kicad-cli pcb render`, so top/bottom PNGs match the project's plot
 layer selection instead of KiCad's default render visibility.
 
+* fix(ci): move GitHub Actions off deprecated Node 20 runtime
+
+Bump `actions/checkout` v4→v5 and `actions/setup-python` v5→v6 so CI
+runs on the Node 24 action runtime and drops the deprecation annotation.
+
 
 ## v0.13.4 (2026-08-08)
 
