@@ -1,20 +1,23 @@
 # CHANGELOG
 
 
-## Unreleased
+## v0.13.5 (2026-12-19)
 
 ### Bug Fixes
 
-* fix(pcb): honor board plot layer settings on 3D renders
+* fix(ci): bump Actions off deprecated Node 20 runtime
 
-`PcbExporter.export_render` now passes `--preset follow_plot_settings`
-to `kicad-cli pcb render`, so top/bottom PNGs match the project's plot
-layer selection instead of KiCad's default render visibility.
+Use actions/checkout@v5 and actions/setup-python@v6 so workflows run
+on the Node 24 action runtime and drop the deprecation annotation. ([`b805b8c`](https://github.com/plocher/kproj/commit/b805b8c5f3028545f0a57c1949b010dd319ffc38))
 
-* fix(ci): move GitHub Actions off deprecated Node 20 runtime
+* fix(pcb): honor plot layer settings on 3D board renders
 
-Bump `actions/checkout` v4→v5 and `actions/setup-python` v5→v6 so CI
-runs on the Node 24 action runtime and drops the deprecation annotation.
+Pass --preset follow_plot_settings to kicad-cli pcb render so published
+top/bottom PNGs match the project's plot layer selection. ([`cffe1af`](https://github.com/plocher/kproj/commit/cffe1af60432f28fc655eca2db75742e8c1d6b9e))
+
+### Unknown
+
+* fix:refill zones before DRC ([`bdbf2d1`](https://github.com/plocher/kproj/commit/bdbf2d161a085f09726866ca6d3e6f3bb70cab6a))
 
 
 ## v0.13.4 (2026-08-08)
